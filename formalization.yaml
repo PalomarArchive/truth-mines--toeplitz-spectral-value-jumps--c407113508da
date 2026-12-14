@@ -183,6 +183,7 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
+    - "Cross-vendor Codex editorial review (codex:gpt-6.3-astra, 2026-12-14) against PalomarPolicy@948d98a183daabdf3936c9524d3900ebe896d790 across all 6 review dimensions"
     - "Automated prior-art searches (2026-12-05 across 10 venues and 2026-12-09 live Palomar check), live DOI/arXiv citation verification, and deterministic repository audit (not kernel-verified)"
     - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator check on the formal proofs"
   notes: >-
