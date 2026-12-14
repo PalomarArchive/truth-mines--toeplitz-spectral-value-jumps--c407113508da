@@ -1,6 +1,11 @@
 # Sharp Bandwidth Threshold and Hole Selection for Toeplitz Spectral Value Jumps
 
-A standalone Lean 4 (`v4.35.0`) formalization over Mathlib refuting Böttcher and Grudsky's Conjecture 2.3 (*Linear Algebra Appl.* 351–352, 2002, p. 102), proving that the sharp Laurent band span threshold for half-line banded Toeplitz operators on $\ell^2(\mathbb{N})$ is $p + q = 3$, and establishing an exact single-hole selection criterion for all analytic polynomial Toeplitz operators $a(S)$.
+A standalone Lean 4 (`v4.35.0`) formalization over Mathlib formalizing Böttcher and Grudsky's Theorem 2.1 (*Linear Algebra Appl.* 351–352, 2002), refuting their Conjecture 2.3 (p. 102), establishing the sharp Laurent band span threshold $p + q = 3$ for half-line banded Toeplitz operators on $\ell^2(\mathbb{N})$, and proving an exact single-hole selection and iff criterion for all analytic polynomial Toeplitz operators $a(S)$.
+
+## Provenance
+
+- **Formalized from Böttcher & Grudsky (2002)**: Theorem 2.1 (`satisfiesBGConjecture23_of_isConnected_resolventSet`) and the open- and closed-ball structured spectral value set definitions (`spectralValueSetOpen`, `spectralValueSetClosed`, matching §2 and Appendix A of the 2002 paper), alongside standard Toeplitz compatibility and polynomial spectral-mapping identities (`toeplitzOp_laurentOfPoly`, `spectrum_toeplitzPolyOp`).
+- **Additional results proved in this formalization**: the explicit cubic rank-one and orthogonal-projection counterexamples refuting Conjecture 2.3 with exact open/closed transition tables and Hausdorff distance lower bound $\ge 1/1000$ (`cubic_bgConjecture23_counterexample`, `cubic_orthogonalProjection_counterexample`); the sharp Laurent band span threshold $p + q = 3$ (`isConnected_resolventSet_of_bandSpan_le_two`, `satisfiesBGConjecture23_of_bandSpan_le_two`, `three_le_bandSpan_cubicPoly`); and the single-hole selection theorem and exact iff criterion for all analytic polynomial Toeplitz operators (`exists_rankOne_compact_hole_selector`, `exists_compact_counterexample_iff_not_isConnected_resolventSet`).
 
 ## Main Results
 
@@ -25,7 +30,7 @@ Consider the cubic polynomial symbol
 $$
 a(z) = \left(z + \frac{11}{10}\right)^3 + \frac{1}{16}\left(z + \frac{11}{10}\right)
 $$
-(`cubicPoly`), whose spectrum $K = \sigma(a(S)) = a(\overline{\mathbb{D}})$ (`cubicSpec`) contains the Jordan loop $J = a([-17/20 - i/2, -17/20 + i/2])$ enclosing the bounded interior $D_J$ (`loopInterior`) around $0$, with $\operatorname{dist}(0, K) \ge 1/1000$.
+(`cubicPoly`), with spectrum $K = \sigma(a(S)) = a(\overline{\mathbb{D}})$ (`cubicSpec`). The Jordan loop $J = a([-17/20 - i/2, -17/20 + i/2])$ lies in $K$ and encloses the bounded open region $D_J$ (`loopInterior`) containing $0$. The open ball $B(0, 1/1000)$ lies in $D_J \cap K^c$ (so $\operatorname{dist}(0, K) \ge 1/1000$), while $D_J$ overlaps $K$ (for example, $a(-9/10) = 41/2000 \in K \cap D_J$). Accordingly, the spectral value jump from $K$ to $K \cup D_J$ adds exactly the points of $D_J \setminus K$.
 
 - **`ToeplitzSpectralValueJumps.cubic_bgConjecture23_counterexample`**: The Laurent symbol `laurentOfPoly cubicPoly` has support in $[0, 3]$, and there exists a bounded linear functional $L : \ell^2(\mathbb{N}) \to_L \mathbb{C}$ such that the rank-one compact channels $B = P_{e_0}$ and $C f = L(f)\,e_0$ satisfy:
   - $C(a(S) - \lambda I)^{-1}B = \mathbf{1}_{D_J}(\lambda)\,P_{e_0}$ for all $\lambda \in K^c$, refuting `SatisfiesBGConjecture23 (toeplitzPolyOp cubicPoly) B C`;
@@ -47,20 +52,21 @@ $$
 - **`ToeplitzSpectralValueJumps.exists_rankOne_compact_hole_selector`**: For every $a \in \mathbb{C}[z]$ and every bounded connected component $G$ of $(\sigma(a(S)))^c$, there exist rank-one compact channels $B = P_{e_0}$ and $C f = L(f)\,e_0$ such that $C(a(S) - \lambda I)^{-1}B = \mathbf{1}_G(\lambda)\,P_{e_0}$ for all $\lambda \in (\sigma(a(S)))^c$.
 - **`ToeplitzSpectralValueJumps.exists_compact_counterexample_iff_not_isConnected_resolventSet`**: For every $a \in \mathbb{C}[z]$, there exist bounded channels $(B, C)$ with at least one compact member violating Böttcher–Grudsky Conjecture 2.3 for $a(S)$ if and only if $(\sigma(a(S)))^c$ is disconnected.
 
-## Proof Architecture
+## Module and Declaration Index
 
-| Module | Role |
+| Module | Key Declarations |
 |---|---|
-| `Challenge.lean` | Self-contained Comparator specification (Mathlib imports only, 10 `sorry` theorem stubs, `0` `_private` constants) |
-| `ToeplitzSpectralValueJumps/ChallengeDefs.lean` | Byte-identical mirror of imports and definitions from `Challenge.lean` |
-| `ToeplitzSpectralValueJumps/Resolvent.lean` | Analyticity and norm-decay lemmas for Hilbert-space resolvents and transfer operators, plus Böttcher–Grudsky Theorem 2.1 (`satisfiesBGConjecture23_of_isConnected_resolventSet`) |
-| `ToeplitzSpectralValueJumps/Defs.lean` | Shift/adjoint identities, Szegő kernel and Hardy-space evaluation `evalH2`, polynomial spectral mapping `spectrum_toeplitzPolyOp`, and `toeplitzOp_laurentOfPoly` |
-| `ToeplitzSpectralValueJumps/CubicLoop.lean` | Geometry and winding-number computation of the cubic Jordan loop $J$, separation of $D_J$ from $K$, and $\operatorname{dist}(0, K) \ge 1/1000$ |
-| `ToeplitzSpectralValueJumps/CubicCounterexample.lean` | Contour-integral functional $L(f) = \frac{1}{2\pi i}\int_\gamma f(z)a'(z)\,dz$, rank-one transfer identity, exact open/closed spectral value set tables, Hausdorff jump bound, and orthogonal-projection realization via Riesz representation |
-| `ToeplitzSpectralValueJumps/ConnectedResolvent.lean` | Connectedness of $(\sigma(T(a)))^c$ for all Laurent symbols of band span $p + q \le 2$ (analytic/coanalytic degree $\le 2$ and tridiagonal $p = q = 1$ via filled ellipse / segment characterization) |
-| `ToeplitzSpectralValueJumps/HoleSelection.lean` | Piecewise-analytic boundary decomposition of $\partial G$ for any bounded hole $G$ of $\mathbb{C} \setminus a(\overline{\mathbb{D}})$, Cauchy boundary integral and $H^2$ continuity estimate, complex Hahn–Banach extension, and the exact iff criterion |
-| `ToeplitzSpectralValueJumps/Main.lean` | Bundled flagship theorems matching the existential statements in `Challenge.lean` and band-span sharpness `three_le_bandSpan_cubicPoly` |
-| `ToeplitzSpectralValueJumps.lean` / `Solution.lean` | Library root and Comparator solution entry point |
+| `Challenge.lean` | Self-contained Comparator specification (Mathlib imports only, core definitions, 10 `sorry` theorem stubs, `0` `_private` constants) |
+| `ToeplitzSpectralValueJumps/ChallengeDefs.lean` | Byte-identical mirror of the imports and definitions from `Challenge.lean` (`Ell2Nat`, `shiftOp`, `backShiftOp`, `toeplitzOp`, `toeplitzPolyOp`, `transferOp`, `spectralValueSetOpen`, `spectralValueSetClosed`, `SatisfiesBGConjecture23`, `cubicPoly`, `cubicSpec`, `loopInterior`) |
+| `ToeplitzSpectralValueJumps/Resolvent.lean` | Reusable Banach-algebra and bounded-operator resolvent identities (`mul_resolvent_eq_one`, `resolvent_mul_eq_one`, `resolvent_smul`, `ringInverse_one_sub_smul`, `conjIsometry`, `restrictInvariant`, `mem_spectrum_of_eigenvector`) |
+| `ToeplitzSpectralValueJumps/Defs.lean` | Shift/adjoint properties, Szegő kernel `szegoKernel` and Hardy evaluation `evalH2`, `toeplitzOp_laurentOfPoly`, `spectrum_toeplitzPolyOp`, and rank-one/projection properties (`isCompactOperator_rankOneOp`, `projOnVec_eq_starProjection`, `isCompactOperator_projE0`) |
+| `ToeplitzSpectralValueJumps/CubicLoop.lean` | Cubic symbol lower bound and loop geometry (`norm_cubicPoly_eval_ge`, `ball_subset_cubicSpec_compl`, `loopSet`, `loopSet_subset_cubicSpec`, `loopExterior`, `zero_mem_loopInterior`, `connectedComponentIn_cubicSpec_compl_subset_loopInterior`) and winding indicator (`windingInt`, `windingInt_eq_indicator`) |
+| `ToeplitzSpectralValueJumps/CubicCounterexample.lean` | Counterexample channels (`cubicFunctional`, `cubicB`, `cubicC`, `cubicRieszVec`, `cubicCProj`), `ball_subset_loopInterior`, `transferOp_cubic_eq`, `not_satisfiesBGConjecture23_cubic`, `spectralValueSets_cubic_table`, `hausdorffDist_cubic_jump_ge`, `norm_transferOp_cubicProj_eq`, and `not_satisfiesBGConjecture23_cubicProj` |
+| `ToeplitzSpectralValueJumps/ConnectedResolvent.lean` | `exists_unit_norm_eq_of_isCompactOperator`, Böttcher–Grudsky Theorem 2.1 (`satisfiesBGConjecture23_of_isConnected_resolventSet`), `isConnected_resolventSet_poly_deg_le_two`, `isConnected_resolventSet_of_bandSpan_le_two`, and `satisfiesBGConjecture23_of_bandSpan_le_two` |
+| `ToeplitzSpectralValueJumps/HoleSelection.lean` | `exists_rankOne_compact_hole_selector`, `not_satisfiesBGConjecture23_of_hole_selector`, and `exists_compact_counterexample_iff_not_isConnected_resolventSet` |
+| `ToeplitzSpectralValueJumps/Main.lean` | `laurentBandBound_cubicPoly`, `three_le_bandSpan_cubicPoly`, `cubic_bgConjecture23_counterexample`, and `cubic_orthogonalProjection_counterexample` |
+| `ToeplitzSpectralValueJumps.lean` | Library root importing all submodules under `ToeplitzSpectralValueJumps/` |
+| `Solution.lean` | Comparator solution entry point importing `ToeplitzSpectralValueJumps` |
 
 ## Scope and Modeling Notes
 
@@ -80,8 +86,12 @@ To verify axioms locally:
 ```bash
 lake env lean --stdin <<'EOF'
 import Solution
+#print axioms ToeplitzSpectralValueJumps.toeplitzOp_laurentOfPoly
+#print axioms ToeplitzSpectralValueJumps.spectrum_toeplitzPolyOp
+#print axioms ToeplitzSpectralValueJumps.satisfiesBGConjecture23_of_isConnected_resolventSet
 #print axioms ToeplitzSpectralValueJumps.cubic_bgConjecture23_counterexample
 #print axioms ToeplitzSpectralValueJumps.cubic_orthogonalProjection_counterexample
+#print axioms ToeplitzSpectralValueJumps.isConnected_resolventSet_of_bandSpan_le_two
 #print axioms ToeplitzSpectralValueJumps.satisfiesBGConjecture23_of_bandSpan_le_two
 #print axioms ToeplitzSpectralValueJumps.three_le_bandSpan_cubicPoly
 #print axioms ToeplitzSpectralValueJumps.exists_rankOne_compact_hole_selector

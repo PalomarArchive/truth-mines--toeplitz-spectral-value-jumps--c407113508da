@@ -3,28 +3,31 @@ version: v0.4
 project:
   name: "Sharp Bandwidth Threshold and Hole Selection for Toeplitz Spectral Value Jumps"
   description: >-
-    Standalone Lean 4.35.0 formalization over Mathlib refuting Bottcher and Grudsky's Conjecture
-    2.3 (Linear Algebra Appl. 351-352, 2002, p. 102), establishing the sharp Laurent band span
-    threshold p + q = 3 for half-line banded Toeplitz operators on ell^2(N), and proving an exact
-    single-hole selection criterion for all analytic polynomial Toeplitz operators a(S). For the
-    explicit cubic polynomial a(z) = (z + 11/10)^3 + (z + 11/10)/16 (Laurent support in [0, 3]),
-    we construct rank-one compact channels B = P_{e_0} and C f = L(f) e_0 (via the Hardy-space
-    contour integral L(f) = (1/(2 pi i)) int_gamma f(z) a'(z) dz) whose transfer operator
-    C (a(S) - lam I)^(-1) B equals 1_{D_J}(lam) P_{e_0} on the resolvent set, where D_J is the
-    bounded interior of a Jordan loop J subset sigma(a(S)) enclosing 0 with dist(0, sigma(a(S))) >=
-    1/1000. Both open- and closed-ball structured spectral value sets U_<(eps) and U_<=(eps) jump
-    from K = sigma(a(S)) to K union D_J at eps = 1 with Hausdorff distance at least 1/1000; Riesz
-    representation yields an orthogonal-projection realization B = P_{e_0}, C = P_v with v perp e_0
-    jumping at threshold ||v||. Conversely, every banded half-line Toeplitz operator T(a) with
-    Laurent support in [-p, q] and band span p + q <= 2 (including tridiagonal p = q = 1 symbols)
-    has connected resolvent set and therefore satisfies Conjecture 2.3 for all compact-channel
-    pairs by Bottcher-Grudsky Theorem 2.1, while no band window of span <= 2 contains the cubic
-    counterexample. For every complex polynomial a and every bounded connected component G of
-    (sigma(a(S)))^c, piecewise-analytic boundary decomposition and complex Hahn-Banach extension
-    yield rank-one compact channels realizing C (a(S) - lam I)^(-1) B = 1_G(lam) P_{e_0}, proving
-    that compact counterexamples to Conjecture 2.3 exist for a(S) if and only if (sigma(a(S)))^c
-    is disconnected. Scope boundary: non-analytic Laurent symbols of band span p + q >= 3 are
-    outside the scope of the single-hole iff characterization. All 10 theorems in Solution.lean are
+    Standalone Lean 4.35.0 formalization over Mathlib formalizing Bottcher and Grudsky's Theorem
+    2.1 (Linear Algebra Appl. 351-352, 2002), refuting their Conjecture 2.3 (p. 102), establishing
+    the sharp Laurent band span threshold p + q = 3 for half-line banded Toeplitz operators on
+    ell^2(N), and proving an exact single-hole selection and iff criterion for all analytic
+    polynomial Toeplitz operators a(S). For the explicit cubic polynomial
+    a(z) = (z + 11/10)^3 + (z + 11/10)/16 (Laurent support in [0, 3]), the Jordan loop
+    J = a([-17/20 - i/2, -17/20 + i/2]) lies inside the spectrum K = sigma(a(S)) = a(closedBall 0 1)
+    and encloses the bounded open region D_J containing 0; the open ball B(0, 1/1000) lies in
+    D_J \ K (giving dist(0, K) >= 1/1000), while D_J overlaps K (for example,
+    a(-9/10) = 41/2000 lies in K cap D_J). Rank-one compact channels B = P_{e_0} and
+    C f = L(f) e_0 satisfy C (a(S) - lam I)^(-1) B = 1_{D_J}(lam) P_{e_0} on K^c, refuting
+    Conjecture 2.3 and making both open- and closed-ball structured spectral value sets U_<(eps)
+    and U_<=(eps) jump from K to K union D_J (adding D_J \ K) at eps = 1 with Hausdorff distance
+    at least 1/1000. Rank-one orthogonal projections B = P_{e_0} and C = P_v for a nonzero
+    v perp e_0 achieve transfer norm 1_{D_J}(lam) / ||v|| on K^c and jump from K to K union D_J at
+    threshold ||v||. Conversely, every banded half-line Toeplitz operator T(a) with Laurent support
+    in [-p, q] and band span p + q <= 2 (including tridiagonal p = q = 1 symbols) has connected
+    resolvent set and therefore satisfies Conjecture 2.3 for all compact-channel pairs by
+    Bottcher-Grudsky Theorem 2.1, while every Laurent window [-p, q] containing the cubic symbol
+    satisfies 3 <= p + q. For every complex polynomial a and every bounded connected component G
+    of (sigma(a(S)))^c, there exist rank-one compact channels B = P_{e_0} and C f = L(f) e_0 with
+    C (a(S) - lam I)^(-1) B = 1_G(lam) P_{e_0} on (sigma(a(S)))^c, proving that compact
+    counterexamples to Conjecture 2.3 exist for a(S) if and only if (sigma(a(S)))^c is
+    disconnected. Scope boundary: non-analytic Laurent symbols of band span p + q >= 3 are outside
+    the scope of the single-hole iff characterization. All 10 theorems in Solution.lean are
     verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only
     the three standard Lean axioms (propext, Classical.choice, Quot.sound).
   authors:
@@ -41,29 +44,28 @@ classification:
     - "47A10"
     - "47A55"
 sources:
-  - title: "Sharp Bandwidth Threshold and Hole Selection for Toeplitz Spectral Value Jumps"
-    type: original-proof
-    relationship: other
-    note: >-
-      Self-contained Lean 4.35.0 formalization establishing the cubic rank-one and
-      orthogonal-projection counterexamples to Bottcher-Grudsky Conjecture 2.3, the exact open-
-      and closed-ball spectral value set jump tables, the sharp Laurent band span threshold
-      p + q = 3 for all half-line banded Toeplitz operators, and the exact single-hole selection
-      iff criterion for all analytic polynomial Toeplitz operators a(S).
   - title: "Can spectral value sets of Toeplitz band matrices jump?"
     type: paper
     id: "doi:10.1016/S0024-3795(01)00444-X"
-    location: "Linear Algebra and its Applications 351-352 (2002), 99-116, Theorem 2.1, Example 2.2, Conjecture 2.3, Theorem 2.4, Appendix A"
+    location: "Linear Algebra and its Applications 351-352 (2002), 99-116, Theorem 2.1, Example 2.2, Conjecture 2.3 (p. 102), Theorem 2.4, Appendix A"
     authors:
       - Albrecht Böttcher
       - Sergei M. Grudsky
-    relationship: background
+    relationship: formalizes
     note: >-
-      States Theorem 2.1 (formalized as satisfiesBGConjecture23_of_isConnected_resolventSet),
-      gives the bilateral-shift Example 2.2, poses Conjecture 2.3 on p. 102 (refuted by
-      cubic_bgConjecture23_counterexample and cubic_orthogonalProjection_counterexample), proves
-      Theorem 2.4 under finite-coordinate channel support hypotheses, and treats both open and
-      closed perturbation balls in Appendix A.
+      Formalizes Theorem 2.1 (satisfiesBGConjecture23_of_isConnected_resolventSet) and the open-
+      and closed-ball spectral value set definitions (eq. (1) and Appendix A), and refutes
+      Conjecture 2.3 (p. 102). Separately from Theorem 2.1, this selection proves additional
+      results not in the 2002 paper: the explicit cubic rank-one and orthogonal-projection
+      counterexamples to Conjecture 2.3 with exact open/closed jump tables and Hausdorff distance
+      >= 1/1000 (cubic_bgConjecture23_counterexample, cubic_orthogonalProjection_counterexample),
+      the sharp Laurent band span threshold p + q = 3
+      (isConnected_resolventSet_of_bandSpan_le_two, satisfiesBGConjecture23_of_bandSpan_le_two,
+      three_le_bandSpan_cubicPoly), and the single-hole selection theorem and iff criterion for
+      all analytic polynomial Toeplitz operators (exists_rankOne_compact_hole_selector,
+      exists_compact_counterexample_iff_not_isConnected_resolventSet), together with the standard
+      Toeplitz compatibility and polynomial spectral-mapping identities
+      (toeplitzOp_laurentOfPoly, spectrum_toeplitzPolyOp).
   - title: "Spectral Properties of Banded Toeplitz Matrices"
     type: book
     id: "doi:10.1137/1.9780898717853"
@@ -123,13 +125,16 @@ status:
   scope: >-
     Complete sorry-free Lean 4.35.0 formalization of all 10 headline theorems in Challenge.lean
     using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
-    native_decide, and zero sorries outside Challenge.lean. Covers Bottcher-Grudsky Theorem 2.1,
-    explicit cubic rank-one and orthogonal-projection counterexamples to Conjecture 2.3 with exact
-    open/closed spectral value set tables and Hausdorff distance lower bound, connected resolvent
-    set and validity of Conjecture 2.3 for all half-line banded Laurent symbols of band span
-    p + q <= 2, exactness of band span 3, and single-hole selection plus iff characterization for
-    all analytic polynomial Toeplitz operators a(S). General non-analytic Laurent symbols of band
-    span p + q >= 3 are outside the scope of the hole-selection iff characterization.
+    native_decide, and zero sorries outside Challenge.lean. Formalizes Bottcher-Grudsky Theorem
+    2.1 (from Bottcher and Grudsky 2002) together with standard Toeplitz compatibility and
+    polynomial spectral-mapping identities, and establishes additional results not in the 2002
+    paper: explicit cubic rank-one and orthogonal-projection counterexamples to Conjecture 2.3
+    with exact open/closed spectral value set tables and Hausdorff distance lower bound >= 1/1000,
+    connected resolvent set and validity of Conjecture 2.3 for all half-line banded Laurent
+    symbols of band span p + q <= 2, exactness of band span 3, and single-hole selection plus iff
+    characterization for all analytic polynomial Toeplitz operators a(S). General non-analytic
+    Laurent symbols of band span p + q >= 3 are outside the scope of the hole-selection iff
+    characterization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -141,13 +146,13 @@ automation:
     - method: agent
       tool_setup: >-
         Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
-        stages: (1) mathematical discovery, rational-arithmetic verification, independent blind
-        rederivations, a separate Claude Opus 5.5 manuscript review (returning ACCEPT), and
-        automated prior-art searches (completed 2026-12-05); (2) Lean 4 formalization of the full
-        proof suite (completed 2026-12-07; per-commit model identifiers were not logged in git
-        metadata); and (3) an Antigravity agent session on 2026-12-09 porting the proof into this
-        standalone Lean 4.35.0 module-system Palomar Comparator package, verifying live citations,
-        and running the deterministic hygiene audit and Palomar mechanical preflight.
+        stages: (1) mathematical discovery, rational-arithmetic verification, independent
+        rederivations, and automated prior-art searches (completed 2026-12-05); (2) Lean 4
+        formalization of the full proof suite (completed 2026-12-07; per-commit model identifiers
+        were not logged in git metadata); and (3) Antigravity agent sessions (2026-12-09 and
+        2026-12-14) porting the proof into this standalone Lean 4.35.0 module-system Palomar
+        Comparator package, verifying live citations, running the deterministic hygiene audit and
+        Palomar mechanical preflight, and revising metadata and documentation.
   notes: >-
     Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
     proofs, checking that all 10 theorem declarations in Solution.lean match the types in
@@ -165,9 +170,9 @@ fidelity:
     exact transition tables proved for both conventions.
     (3) Existential channel witnesses in Challenge.lean: cubic_bgConjecture23_counterexample and
     cubic_orthogonalProjection_counterexample quantify existentially over the bounded functional L
-    and the orthogonal vector v rather than exposing the contour-integral definition in
-    Challenge.lean; Solution.lean instantiates them with the concrete Hardy-space contour
-    functional L(f) = (1/(2 pi i)) int_gamma f(z) a'(z) dz and its Riesz representative v perp e_0.
+    and the orthogonal vector v rather than fixing concrete channel witnesses in Challenge.lean;
+    Solution.lean instantiates them with the explicit definitions cubicFunctional and
+    cubicRieszVec in ToeplitzSpectralValueJumps/CubicCounterexample.lean.
     (4) Scope of the exact iff characterization: isConnected_resolventSet_of_bandSpan_le_two and
     satisfiesBGConjecture23_of_bandSpan_le_two apply to all half-line banded Laurent symbols
     a : Z ->_0 C of band span p + q <= 2 (including non-analytic tridiagonal symbols p = q = 1),
@@ -179,7 +184,6 @@ review:
   status: agent-reviewed
   reviewers:
     - "Automated prior-art searches (2026-12-05 across 10 venues and 2026-12-09 live Palomar check), live DOI/arXiv citation verification, and deterministic repository audit (not kernel-verified)"
-    - "Separate Claude Opus 5.5 manuscript review (ACCEPT) and blind rederivations of the cubic counterexample and hole-selection proof (2026-12-05)"
     - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator check on the formal proofs"
   notes: >-
     No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
@@ -208,12 +212,10 @@ alignment:
       lean: "ToeplitzSpectralValueJumps.cubic_bgConjecture23_counterexample"
       module: Challenge
       status: proved
-      note: "Witnessed in Solution.lean by the Hardy-space contour functional L(f) = (1/(2 pi i)) int_gamma f(z) a'(z) dz."
     - source: "Orthogonal-projection realization B = P_{e_0}, C = P_v (v != 0, v perp e_0) of the cubic counterexample jumping at threshold ||v||"
       lean: "ToeplitzSpectralValueJumps.cubic_orthogonalProjection_counterexample"
       module: Challenge
       status: proved
-      note: "Obtained by Riesz representation of the contour functional L."
     - source: "Connectedness of the resolvent set (sigma(T(a)))^c for every half-line banded Laurent symbol of band span p + q <= 2"
       lean: "ToeplitzSpectralValueJumps.isConnected_resolventSet_of_bandSpan_le_two"
       module: Challenge
